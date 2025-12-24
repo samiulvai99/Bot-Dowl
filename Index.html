@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Downloader - Online Tips 420</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src='//libtl.com/sdk.js' data-zone='10370039' data-sdk='show_10370039'></script>
+    
+    <style>
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .slide-up { animation: slideUp 0.6s ease-out forwards; opacity: 0; }
+        .animation-delay-400 { animation-delay: 0.4s; }
+        
+        /* Anti-Theft: Disable Selection */
+        body { 
+            scrollbar-width: none; 
+            -webkit-user-select: none; 
+            -moz-user-select: none; 
+            -ms-user-select: none; 
+            user-select: none; 
+        }
+        body::-webkit-scrollbar { display: none; }
+        
+        .share-btn-container { display: flex; gap: 8px; margin-top: 1rem; }
+        .share-btn { background-color: #374151; width: 48px; flex-shrink: 0; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: white; transition: all 0.3s; }
+        .share-btn:hover { background-color: #1f2937; }
+
+        /* Welcome Popup Styles */
+        #welcome-popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .popup-card {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 25px;
+            border: 6px solid #3b82f6;
+            padding: 40px 20px 30px;
+            text-align: center;
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+        .close-x {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 32px;
+            color: #9ca3af;
+            cursor: pointer;
+            font-weight: bold;
+            line-height: 1;
+        }
+        .close-x:hover { color: #ef4444; }
+        .popup-title { color: #0ea5e9; font-size: 26px; font-weight: 800; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .popup-desc { color: #4b5563; font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 25px; }
+        .popup-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px; border-radius: 15px; color: white; font-weight: bold; font-size: 16px; margin-bottom: 10px; transition: all 0.2s; text-decoration: none; }
+        .popup-btn:active { transform: scale(0.96); }
+        .btn-telegram { background-color: #0088cc; }
+        .btn-youtube { background-color: #ff0000; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans" oncontextmenu="return false;">
+
+    <div id="restriction-screen" class="hidden fixed inset-0 z-[10000] bg-white flex flex-col items-center justify-center p-6 text-center">
+        <i class="fab fa-telegram text-blue-500 text-7xl mb-4"></i>
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">Access Restricted!</h1>
+        <p class="text-gray-600 mb-6">এই সাইটটি শুধুমাত্র Telegram ব্রাউজারে ওপেন হবে। দয়া করে টেলিগ্রাম অ্যাপ থেকে লিঙ্কটি ওপেন করুন।</p>
+        <a href="https://t.me/Onlinetips420" class="bg-blue-500 text-white px-6 py-3 rounded-full font-bold shadow-lg">Open Telegram</a>
+    </div>
+
+    <div id="welcome-popup">
+        <div class="popup-card">
+            <span class="close-x" id="popup-close-btn">&times;</span>
+            <div class="popup-title"><span>🎉</span>Premium File<span>🎉</span></div>
+            <p class="popup-desc">আমাদের কালেকশনে থাকা যেকোনো প্রিমিয়াম ফাইল আপনি ফ্রিতে ডাউনলোড করতে পারেন। ফাইলটি ডাউনলোড করতে ছোট্ট একটি বিজ্ঞাপন দেখতে হবে এবং আমাদের সাথে যুক্ত থাকুন। আপনার এই সামান্য সাপোর্ট আমাদের আরও ভালো কিছু উপহার দেওয়ার অনুপ্রেরণা জোগায়!</p>
+            <a href="https://t.me/Onlinetips420" target="_blank" class="popup-btn btn-telegram"><i class="fab fa-telegram-plane"></i> টেলিগ্রামে জয়েন করুন</a>
+            <a href="https://youtube.com/@OnlineTips420BD" target="_blank" class="popup-btn btn-youtube"><i class="fab fa-youtube"></i> ইউটিউব সাবস্ক্রাইব করুন</a>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div id="app" class="container mx-auto p-4 max-w-7xl">
+            <header class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-xl shadow-lg mb-8 fade-in">
+                <h1 data-key="main_title" class="text-4xl font-extrabold text-center mb-4">Online Tips 420</h1>
+                <p data-key="main_subtitle" class="text-center text-lg text-blue-100 mb-6">Watch Ads, Unlock, and Download Files for Free!</p>
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><i class="fas fa-search text-gray-400"></i></div>
+                        <input type="text" id="searchInput" data-key-placeholder="search_placeholder" placeholder="Search for files..." class="w-full p-3 pl-10 rounded-full bg-white text-gray-800 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                    </div>
+                </div>
+            </header>
+
+            <div id="ad-container-1" class="my-4 flex justify-center min-h-[50px]"></div>
+
+            <div class="slide-up animation-delay-400">
+                <h2 data-key="available_files" class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-blue-500 pb-2">Available Files</h2>
+                <div id="files-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+                <div id="no-results" class="hidden text-center py-12">
+                    <i class="fas fa-file-excel text-5xl text-gray-400 mb-4"></i>
+                    <p data-key="no_results_text" class="text-xl text-gray-600">No files found matching your search.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white py-3 px-5 rounded-lg shadow-2xl opacity-0 transform translate-y-10 transition-all duration-500 z-50">
+            <p id="toast-message"></p>
+        </div>
+        
+        <div id="language-modal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50">
+            <div class="bg-white p-8 rounded-lg shadow-2xl text-center fade-in">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Choose Language / ভাষা নির্বাচন করুন</h2>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="lang-btn px-8 py-3 bg-blue-500 text-white rounded-xl font-semibold" data-lang="en">English</button>
+                    <button class="lang-btn px-8 py-3 bg-red-500 text-white rounded-xl font-semibold" data-lang="bn">বাংলা</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="bg-gray-100 py-6 mt-10">
+            <div class="container mx-auto px-4 text-center">
+                <div id="ad-container-3" class="my-4 flex justify-center min-h-[50px]"></div>
+                <p class="text-gray-600">&copy; Online Tips 420. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // --- ANTI-THEFT PROTECTION ---
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || 
+                (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) || 
+                (e.ctrlKey && e.keyCode == 85)) {
+                return false;
+            }
+        };
+
+        // --- TELEGRAM CHECK ---
+        function checkBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            if (ua.indexOf("Telegram") === -1) {
+                document.getElementById('main-content').classList.add('hidden');
+                document.getElementById('restriction-screen').classList.remove('hidden');
+                return false;
+            }
+            return true;
+        }
+
+        // --- FIREBASE CONFIG ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyD49TKHywyqpMZOyOay6JOto4qpfDZosZ8",
+            authDomain: "download-video-1ddbf.firebaseapp.com",
+            databaseURL: "https://download-video-1ddbf-default-rtdb.firebaseio.com",
+            projectId: "download-video-1ddbf",
+            storageBucket: "download-video-1ddbf.firebasestorage.app",
+            messagingSenderId: "768457241636",
+            appId: "1:768457241636:web:170ee648aadc55df1a94b1"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const filesGrid = document.getElementById('files-grid');
+        const searchInput = document.getElementById('searchInput');
+        const languageModal = document.getElementById('language-modal');
+        const welcomePopup = document.getElementById('welcome-popup');
+        const closeBtn = document.getElementById('popup-close-btn');
+
+        let timerDuration = 10; 
+        let currentLang = 'en';
+
+        const translations = {
+            en: { main_title: "Online Tips 420", main_subtitle: "Watch Ads, Unlock, and Download Files for Free!", search_placeholder: "Search for files...", available_files: "Available Files", no_results_text: "No files found matching your search.", no_files_uploaded: "No files have been uploaded yet.", unlock_button: "Unlock ({adCount}/{requiredCount})", download_now_button: "Download Now", toast_download_starting: "Your download is starting...", toast_progress: "Progress: {adCount}/{requiredCount}", toast_unlocked: "Download unlocked!", toast_ad_error: "Could not load ad. Please try again.", loading_ad: "Loading ad...", verifying_button: "Wait {countdown}s", toast_link_copied: "Link copied for Telegram!" },
+            bn: { main_title: "অনলাইন টিপস ৪২০", main_subtitle: "বিজ্ঞাপন দেখুন এবং ফাইল ডাউনলোড করুন!", search_placeholder: "ফাইল খুঁজুন...", available_files: "উপলব্ধ ফাইল", no_results_text: "কোনো ফাইল পাওয়া যায়নি।", no_files_uploaded: "কোনো ফাইল আপলোড করা হয়নি।", unlock_button: "আনলক ({adCount}/{requiredCount})", download_now_button: "ডাউনলোড করুন", toast_download_starting: "ডাউনলোড শুরু হচ্ছে...", toast_progress: "অগ্রগতি: {adCount}/{requiredCount}", toast_unlocked: "আনলক হয়েছে!", toast_ad_error: "অ্যাড লোড হয়নি।", loading_ad: "অ্যাড লোড হচ্ছে...", verifying_button: "অপেক্ষা করুন {countdown}s", toast_link_copied: "লিঙ্ক কপি হয়েছে!" }
+        };
+
+        async function triggerAd() {
+            try { if (typeof show_10370039 === 'function') await show_10370039(); } catch (e) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (!checkBrowser()) return;
+            await triggerAd();
+
+            // --- 10-MINUTE POPUP LOGIC ---
+            const lastSeen = localStorage.getItem('last_popup_time');
+            const now = new Date().getTime();
+            const tenMinutes = 10 * 60 * 1000;
+
+            if (!lastSeen || (now - parseInt(lastSeen) > tenMinutes)) {
+                setTimeout(() => { welcomePopup.style.display = 'flex'; }, 800);
+            }
+
+            closeBtn.addEventListener('click', () => {
+                welcomePopup.style.display = 'none';
+                localStorage.setItem('last_popup_time', new Date().getTime().toString());
+            });
+        });
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-key]').forEach(elem => {
+                const key = elem.getAttribute('data-key');
+                if (translations[lang][key]) elem.textContent = translations[lang][key];
+            });
+            document.querySelectorAll('[data-key-placeholder]').forEach(elem => {
+                const key = elem.getAttribute('data-key-placeholder');
+                if (translations[lang][key]) elem.placeholder = translations[lang][key];
+            });
+            languageModal.classList.add('hidden');
+            loadUserPageData();
+        }
+
+        async function loadUserPageData() {
+            try {
+                const adDoc = await getDoc(doc(db, "settings", "ads"));
+                if (adDoc.exists()) {
+                    renderAd('ad-container-1', adDoc.data().adSlot1);
+                    renderAd('ad-container-3', adDoc.data().adSlot3);
+                }
+                const settingsDoc = await getDoc(doc(db, "settings", "general"));
+                if (settingsDoc.exists()) timerDuration = settingsDoc.data().timerDuration || 10;
+                
+                const filesSnapshot = await getDocs(query(collection(db, "files")));
+                filesGrid.innerHTML = '';
+                filesSnapshot.forEach(docSnap => {
+                    const file = docSnap.data();
+                    const card = document.createElement('div');
+                    card.className = 'file-card bg-white rounded-xl shadow-md overflow-hidden transform transition-all';
+                    card.innerHTML = `
+                        <img src="${file.thumbnailUrl}" class="w-full aspect-video object-cover" ondragstart="return false;">
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold text-gray-900 truncate">${file.title}</h3>
+                            <div class="share-btn-container">
+                                <button data-id="${docSnap.id}" data-url="${file.downloadUrl}" data-required-ads="${file.requiredAds || 10}" class="download-btn flex-grow py-2.5 px-4 rounded-lg text-white font-semibold flex items-center justify-center gap-2"><i></i> <span></span></button>
+                                <button class="share-btn" data-share-id="${docSnap.id}"><i class="fas fa-link"></i></button>
+                            </div>
+                        </div>`;
+                    filesGrid.appendChild(card);
+                    updateButtonState(card.querySelector('.download-btn'));
+                });
+            } catch (error) { console.error(error); }
+        }
+
+        function renderAd(containerId, adCode) {
+            const container = document.getElementById(containerId);
+            if (adCode && container) {
+                container.innerHTML = adCode;
+                Array.from(container.getElementsByTagName('script')).forEach(oldScript => {
+                    const newScript = document.createElement('script');
+                    Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                    newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                    oldScript.parentNode.replaceChild(newScript, oldScript);
+                });
+            }
+        }
+
+        function updateButtonState(button) {
+            const fileId = button.dataset.id;
+            const required = parseInt(button.dataset.requiredAds);
+            const adCount = parseInt(localStorage.getItem(`adCount_${fileId}`) || 0);
+            const isUnlocked = adCount >= required;
+            
+            button.className = button.className.replace(/bg-gradient-to-r.*?\s/g, '');
+            if (isUnlocked) {
+                button.querySelector('span').textContent = translations[currentLang].download_now_button;
+                button.querySelector('i').className = 'fas fa-download';
+                button.classList.add('bg-gradient-to-r', 'from-green-500', 'to-green-700');
+            } else {
+                button.querySelector('span').textContent = translations[currentLang].unlock_button.replace('{adCount}', adCount).replace('{requiredCount}', required);
+                button.querySelector('i').className = 'fas fa-lock';
+                button.classList.add('bg-gradient-to-r', 'from-blue-500', 'to-purple-600');
+            }
+        }
+
+        async function processAdUnlock(button) {
+            button.disabled = true;
+            const fileId = button.dataset.id;
+            const required = parseInt(button.dataset.requiredAds);
+            let adCount = parseInt(localStorage.getItem(`adCount_${fileId}`) || 0);
+            
+            try {
+                button.querySelector('span').textContent = translations[currentLang].loading_ad;
+                await show_10370039();
+                adCount++;
+                localStorage.setItem(`adCount_${fileId}`, adCount);
+                
+                if (adCount >= required) {
+                    updateButtonState(button);
+                    button.disabled = false;
+                    return;
+                }
+
+                let countdown = timerDuration;
+                const interval = setInterval(() => {
+                    countdown--;
+                    if (countdown > 0) button.querySelector('span').textContent = translations[currentLang].verifying_button.replace('{countdown}', countdown);
+                    else { clearInterval(interval); updateButtonState(button); button.disabled = false; }
+                }, 1000);
+            } catch (err) { updateButtonState(button); button.disabled = false; }
+        }
+
+        filesGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('.download-btn');
+            if (btn) {
+                const count = parseInt(localStorage.getItem(`adCount_${btn.dataset.id}`) || 0);
+                if (count >= parseInt(btn.dataset.requiredAds)) window.open(btn.dataset.url, '_blank');
+                else processAdUnlock(btn);
+            }
+            if (e.target.closest('.share-btn')) {
+                const id = e.target.closest('.share-btn').dataset.shareId;
+                navigator.clipboard.writeText(`https://t.me/SR_Download_bot/app?startapp=${id}`);
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-message').textContent = translations[currentLang].toast_link_copied;
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2000);
+            }
+        });
+
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('userLanguage');
+            if (saved) applyLanguage(saved); else languageModal.classList.remove('hidden');
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
+            localStorage.setItem('userLanguage', btn.dataset.lang);
+            applyLanguage(btn.dataset.lang);
+        }));
+
+        searchInput.addEventListener('keyup', () => {
+            const term = searchInput.value.toLowerCase();
+            document.querySelectorAll('.file-card').forEach(card => {
+                card.style.display = card.querySelector('h3').textContent.toLowerCase().includes(term) ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
